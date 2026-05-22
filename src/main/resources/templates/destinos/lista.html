@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Destinos</title>
+  <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<nav>
+  <span class="brand">✈ Agencia de Viajes</span>
+  <a href="/web/destinos">Destinos</a>
+  <a href="/web/excursiones">Excursiones</a>
+</nav>
+<div class="container">
+  <h1>Lista de Destinos</h1>
+  <div class="card">
+    <div class="toolbar">
+      <form method="get" action="/web/destinos" style="display:flex;gap:10px;flex:1">
+        <input type="text" name="ciudad" placeholder="Buscar por ciudad..." th:value="${param.ciudad}"/>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+      <a href="/web/destinos/nueva" class="btn btn-success">+ Nuevo Destino</a>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>País</th><th>Ciudad</th><th>Continente</th><th>Idioma</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="destino : ${destinos}">
+          <td th:text="${destino.pais}"></td>
+          <td th:text="${destino.ciudad}"></td>
+          <td th:text="${destino.continente}"></td>
+          <td th:text="${destino.idioma}"></td>
+          <td class="actions">
+            <a th:href="@{/web/destinos/{id}(id=${destino.id})}" class="btn btn-primary">Ver</a>
+            <a th:href="@{/web/destinos/editar/{id}(id=${destino.id})}" class="btn btn-warning">Editar</a>
+            <form th:action="@{/web/destinos/borrar/{id}(id=${destino.id})}" method="post" style="display:inline">
+              <button type="submit" class="btn btn-danger" onclick="return confirm('¿Borrar destino?')">Borrar</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

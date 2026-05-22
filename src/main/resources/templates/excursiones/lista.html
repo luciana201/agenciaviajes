@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Excursiones</title>
+  <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<nav>
+  <span class="brand">✈ Agencia de Viajes</span>
+  <a href="/web/destinos">Destinos</a>
+  <a href="/web/excursiones">Excursiones</a>
+</nav>
+<div class="container">
+  <h1>Lista de Excursiones</h1>
+  <div class="card">
+    <div class="toolbar">
+      <a href="/web/excursiones/nueva" class="btn btn-success">+ Nueva Excursión</a>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Nombre</th><th>Destino</th><th>Días</th><th>Precio</th><th>Fecha Salida</th><th>Plazas</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="excursion : ${excursiones}">
+          <td th:text="${excursion.nombre}"></td>
+          <td th:text="${excursion.destino != null ? excursion.destino.ciudad : '-'}"></td>
+          <td th:text="${excursion.duracionDias}"></td>
+          <td th:text="${excursion.precioEuros} + ' €'"></td>
+          <td th:text="${excursion.fechaSalida}"></td>
+          <td th:text="${excursion.plazas}"></td>
+          <td class="actions">
+            <a th:href="@{/web/excursiones/editar/{id}(id=${excursion.id})}" class="btn btn-warning">Editar</a>
+            <form th:action="@{/web/excursiones/borrar/{id}(id=${excursion.id})}" method="post" style="display:inline">
+              <button type="submit" class="btn btn-danger" onclick="return confirm('¿Borrar excursión?')">Borrar</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

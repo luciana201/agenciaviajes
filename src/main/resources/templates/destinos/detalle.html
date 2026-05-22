@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalle Destino</title>
+  <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<nav>
+  <span class="brand">✈ Agencia de Viajes</span>
+  <a href="/web/destinos">Destinos</a>
+  <a href="/web/excursiones">Excursiones</a>
+</nav>
+<div class="container">
+  <h1 th:text="${destino.ciudad}"></h1>
+  <div class="card">
+    <p><strong>País:</strong> <span th:text="${destino.pais}"></span></p>
+    <p><strong>Continente:</strong> <span th:text="${destino.continente}"></span></p>
+    <p><strong>Idioma:</strong> <span th:text="${destino.idioma}"></span></p>
+    <p style="margin-top:10px">
+      <strong>Precio medio excursiones:</strong>
+      <span class="badge-info" th:text="${#numbers.formatDecimal(precioMedio != null ? precioMedio : 0, 1, 2)} + ' €'"></span>
+    </p>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+    <h2 style="color:#1a1a2e">Excursiones</h2>
+    <a th:href="@{/web/excursiones/nueva}" class="btn btn-success">+ Nueva Excursión</a>
+  </div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Nombre</th><th>Días</th><th>Precio</th><th>Fecha Salida</th><th>Plazas</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="excursion : ${excursiones}">
+          <td th:text="${excursion.nombre}"></td>
+          <td th:text="${excursion.duracionDias}"></td>
+          <td th:text="${excursion.precioEuros} + ' €'"></td>
+          <td th:text="${excursion.fechaSalida}"></td>
+          <td th:text="${excursion.plazas}"></td>
+          <td class="actions">
+            <a th:href="@{/web/excursiones/editar/{id}(id=${excursion.id})}" class="btn btn-warning">Editar</a>
+            <form th:action="@{/web/excursiones/borrar/{id}(id=${excursion.id})}" method="post" style="display:inline">
+              <button type="submit" class="btn btn-danger" onclick="return confirm('¿Borrar excursión?')">Borrar</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <a href="/web/destinos" class="btn btn-secondary">← Volver</a>
+</div>
+</body>
+</html>

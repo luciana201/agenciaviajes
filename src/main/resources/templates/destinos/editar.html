@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Destino</title>
+  <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<nav>
+  <span class="brand">✈ Agencia de Viajes</span>
+  <a href="/web/destinos">Destinos</a>
+  <a href="/web/excursiones">Excursiones</a>
+</nav>
+<div class="container">
+  <h1>Editar Destino</h1>
+  <div class="card">
+    <form th:action="@{/web/destinos/editar/{id}(id=${destino.id})}" method="post">
+      <div class="form-group">
+        <label>País</label>
+        <input type="text" name="pais" th:value="${destino.pais}" required/>
+      </div>
+      <div class="form-group">
+        <label>Ciudad</label>
+        <input type="text" name="ciudad" th:value="${destino.ciudad}" required/>
+      </div>
+      <div class="form-group">
+        <label>Continente</label>
+        <input type="text" name="continente" th:value="${destino.continente}" required/>
+      </div>
+      <div class="form-group">
+        <label>Idioma</label>
+        <input type="text" name="idioma" th:value="${destino.idioma}" required/>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <button type="submit" class="btn btn-warning">Guardar cambios</button>
+        <a href="/web/destinos" class="btn btn-secondary">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
