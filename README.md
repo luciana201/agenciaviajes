@@ -1,40 +1,27 @@
-# Agencia de Viajes - Spring Boot
+# Agencia de Viajes
 
-Aplicacion CRUD con Spring Boot, JPA y Thymeleaf.
+Proyecto de Spring Boot para gestionar destinos turisticos y excursiones.
 
-## Tecnologias
+## Tecnologias usadas
 - Java 21
 - Spring Boot 3.x
-- Spring Data JPA + Hibernate
-- MySQL 8 (Docker)
+- MySQL 8
 - Thymeleaf
-- Lombok
 - Maven
 
 ## Como ejecutar
 
-1. Levantar la base de datos:
-```bash
+1. Tener Docker Desktop abierto
+2. Ejecutar en la terminal:
+
 docker compose up -d
-```
 
-2. Ejecutar la aplicacion:
-```bash
 .\mvnw spring-boot:run
-```
 
-## Acceder
-- Web: http://localhost:8080/web/destinos
-- API: http://localhost:8080/api/destinos
+3. Abrir en el navegador: http://localhost:8080/web/destinos
 
-## API REST
-| Metodo | Endpoint | Descripcion |
-|--------|----------|-------------|
-| GET | /api/destinos | Listar destinos |
-| POST | /api/destinos | Crear destino |
-| PUT | /api/destinos/{id} | Actualizar destino |
-| DELETE | /api/destinos/{id} | Borrar destino |
-| GET | /api/excursiones | Listar excursiones |
-| POST | /api/excursiones | Crear excursion |
-| PUT | /api/excursiones/{id} | Actualizar excursion |
-| DELETE | /api/excursiones/{id} | Borrar excursion |
+## Funcionalidades
+- CRUD de destinos y excursiones
+- Filtrar excursiones por precio, duracion y fechas
+- Ver precio medio de excursiones por destino
+- API REST en /api/destinos y /api/excursiones
