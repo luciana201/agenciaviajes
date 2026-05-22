@@ -30,11 +30,16 @@ public class AgenciaService {
 
     // EXCURSIONES
     public List<Excursion> listarExcursiones(Long destinoId) {
+        if (destinoId == null) return excursionRepo.findAll();
         return excursionRepo.findByDestinoId(destinoId);
     }
 
     public List<Excursion> filtrarPorPrecio(double min, double max) {
         return excursionRepo.findByPrecioEurosBetween(min, max);
+    }
+
+    public List<Excursion> filtrarPorDuracion(int min, int max) {
+        return excursionRepo.findByDuracionDiasBetween(min, max);
     }
 
     public List<Excursion> filtrarPorFechas(LocalDate desde, LocalDate hasta) {

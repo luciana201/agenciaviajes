@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <title>Detalle Destino</title>
   <link rel="stylesheet" th:href="@{/css/estilo.css}">
+  <style>
+    .filtros { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px; align-items:flex-end; }
+    .filtro-grupo { display:flex; flex-direction:column; gap:4px; }
+    .filtro-grupo label { font-size:12px; font-weight:600; color:#374151; }
+    .filtro-grupo input { padding:8px 12px; border:1px solid #d1d5db; border-radius:6px; font-size:13px; width:130px; }
+    .filtros-card { background:#f8f9fa; border-radius:10px; padding:15px; margin-bottom:15px; border:1px solid #e9ecef; }
+    .filtros-titulo { font-size:13px; font-weight:700; color:#1a1a2e; margin-bottom:10px; }
+  </style>
 </head>
 <body>
 <nav>
@@ -22,14 +30,76 @@
       <span class="badge-info" th:text="${#numbers.formatDecimal(precioMedio != null ? precioMedio : 0, 1, 2)} + ' €'"></span>
     </p>
   </div>
+
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
     <h2 style="color:#1a1a2e">Excursiones</h2>
     <a th:href="@{/web/excursiones/nueva}" class="btn btn-success">+ Nueva Excursión</a>
   </div>
+
   <div class="card">
+    <!-- Filtro por precio -->
+    <div class="filtros-card">
+      <div class="filtros-titulo">🔍 Filtrar por precio</div>
+      <form th:action="@{/web/destinos/{id}(id=${destino.id})}" method="get">
+        <div class="filtros">
+          <div class="filtro-grupo">
+            <label>Precio mínimo (€)</label>
+            <input type="number" name="precioMin" step="0.01" placeholder="0"/>
+          </div>
+          <div class="filtro-grupo">
+            <label>Precio máximo (€)</label>
+            <input type="number" name="precioMax" step="0.01" placeholder="999"/>
+          </div>
+          <button type="submit" class="btn btn-primary">Filtrar</button>
+          <a th:href="@{/web/destinos/{id}(id=${destino.id})}" class="btn btn-secondary">Limpiar</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Filtro por duración -->
+    <div class="filtros-card">
+      <div class="filtros-titulo">📅 Filtrar por duración</div>
+      <form th:action="@{/web/destinos/{id}(id=${destino.id})}" method="get">
+        <div class="filtros">
+          <div class="filtro-grupo">
+            <label>Días mínimo</label>
+            <input type="number" name="durMin" placeholder="1"/>
+          </div>
+          <div class="filtro-grupo">
+            <label>Días máximo</label>
+            <input type="number" name="durMax" placeholder="30"/>
+          </div>
+          <button type="submit" class="btn btn-primary">Filtrar</button>
+          <a th:href="@{/web/destinos/{id}(id=${destino.id})}" class="btn btn-secondary">Limpiar</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Filtro por fechas -->
+    <div class="filtros-card">
+      <div class="filtros-titulo">🗓 Buscar por fecha de salida</div>
+      <form th:action="@{/web/destinos/{id}(id=${destino.id})}" method="get">
+        <div class="filtros">
+          <div class="filtro-grupo">
+            <label>Desde</label>
+            <input type="date" name="fechaDesde"/>
+          </div>
+          <div class="filtro-grupo">
+            <label>Hasta</label>
+            <input type="date" name="fechaHasta"/>
+          </div>
+          <button type="submit" class="btn btn-primary">Buscar</button>
+          <a th:href="@{/web/destinos/{id}(id=${destino.id})}" class="btn btn-secondary">Limpiar</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tabla excursiones -->
     <table>
       <thead>
-        <tr><th>Nombre</th><th>Días</th><th>Precio</th><th>Fecha Salida</th><th>Plazas</th><th>Acciones</th></tr>
+        <tr>
+          <th>Nombre</th><th>Días</th><th>Precio</th><th>Fecha Salida</th><th>Plazas</th><th>Acciones</th>
+        </tr>
       </thead>
       <tbody>
         <tr th:each="excursion : ${excursiones}">
@@ -41,14 +111,17 @@
           <td class="actions">
             <a th:href="@{/web/excursiones/editar/{id}(id=${excursion.id})}" class="btn btn-warning">Editar</a>
             <form th:action="@{/web/excursiones/borrar/{id}(id=${excursion.id})}" method="post" style="display:inline">
-              <button type="submit" class="btn btn-danger" onclick="return confirm('¿Borrar excursión?')">Borrar</button>
+              <button type="submit" class="btn btn-danger" onclick="return confirm('¿Borrar?')">Borrar</button>
             </form>
           </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(excursiones)}">
+          <td colspan="6" style="text-align:center;color:#6b7280;padding:20px">No hay excursiones con esos filtros</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <a href="/web/destinos" class="btn btn-secondary">← Volver</a>
+  <a href="/web/destinos" class="btn btn-secondary" style="margin-top:15px">← Volver</a>
 </div>
 </body>
 </html>
